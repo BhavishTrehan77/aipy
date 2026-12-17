@@ -1,0 +1,25 @@
+from schema.user_schema import UserSchema
+from config.database import user_collection
+from bson import ObjectId
+
+
+def create_user(user:UserSchema):
+    user=user_collection.insert_one(user.model_dump())
+    return user.inserted_id
+
+
+def get_user():
+    user=user_collection.find()
+    return list(user)
+
+def get_user_by_id(id:str):
+    user=user_collection.find_one({"_id":ObjectId(id)})
+    return user
+
+def patchUser(id:str,user:UserSchema):
+    user=user_collection.update_one({"_id":ObjectId(id)},{"$set":user.model_dump(exclude_unset=True)})
+    return user.modified_count
+
+def deleteUser(id:str):
+    user=user_collection.delete_one({"_id":ObjectId(id)})
+    return user.deleted_count
