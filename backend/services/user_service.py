@@ -8,8 +8,10 @@ def create_user(user:UserSchema):
     return user.inserted_id
 
 
-def get_user():
-    user=user_collection.find()
+def get_user(sort_by:str,order:str,page:int,limit:int):
+    skip=(page-1)*limit
+    order_value=1 if order=="asc" else -1
+    user=user_collection.find().sort(sort_by,order_value).skip(skip).limit(limit)
     return list(user)
 
 def get_user_by_id(id:str):
