@@ -10,8 +10,8 @@ def post_user(user:UserSchema):
     return create_user_controller(user)
 
 @router.get("/users")
-def find_user():
-    return get_user_controller()
+def find_user(sortBy:str,order:str,page:int=1,limit:int=10,name:str|None=None):
+    return get_user_controller(sortBy,order,page,limit,name)
 
 @router.patch("/users/{id}")
 def updating_user(id:str,user:UserSchema):
