@@ -5,7 +5,7 @@ from bson import ObjectId
 
 def create_user(user:UserSchema):
     user=user_collection.insert_one(user.model_dump())
-    return user.inserted_id
+    return str(user.inserted_id)
 
 
 def get_user(sort_by:str,order:str,page:int,limit:int,name:str):
